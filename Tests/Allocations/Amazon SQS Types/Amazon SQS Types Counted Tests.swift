@@ -32,5 +32,13 @@
                 Benchmark.consume(response)
             }
         }
+
+        @Test
+        func `Addresses of a region`() {
+            Self.record("Amazon.SQS.origin(region:)", expected: 3) { Benchmark.consume(Amazon.SQS.origin()) }
+            Self.record("Amazon.SQS.dualStackOrigin(region:)", expected: 2) { Benchmark.consume(Amazon.SQS.dualStackOrigin()) }
+            Self.record("Amazon.SQS.fipsOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.SQS.fipsOrigin()) }
+            Self.record("Amazon.SQS.fipsDualStackOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.SQS.fipsDualStackOrigin()) }
+        }
     }
 #endif

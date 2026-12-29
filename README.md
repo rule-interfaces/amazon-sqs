@@ -1,10 +1,12 @@
 # amazon-sqs
 
-An unofficial interface for the Amazon API. Not affiliated with Amazon.
+An unofficial interface for the Amazon API. Not affiliated with or endorsed by Amazon.
 
 Amazon's Simple Queue Service (SQS) as a typed Swift interface.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Class: composition.
+
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -12,6 +14,30 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Amazon SQS", package: "amazon-sqs")`
 - `.product(name: "Amazon SQS HTTP Client", package: "amazon-sqs")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Amazon SQS Test Support", package: "amazon-sqs")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -31,6 +57,84 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### Amazon_SQS
+
+- `Amazon.SQS.API` (typealias)
+- `Amazon.SQS.Path` (struct)
+- `AmazonSQSContracts` (enum)
+- `AmazonSQSContracts.API` (struct)
+- `AmazonSQSContracts.API.Interface` (protocol)
+- `AmazonSQSContracts.API.Request` (enum)
+- `AmazonSQSContracts.API.Request.AddPermission` (struct)
+- `AmazonSQSContracts.API.Request.CancelMessageMoveTask` (struct)
+- `AmazonSQSContracts.API.Request.ChangeMessageVisibility` (struct)
+- `AmazonSQSContracts.API.Request.ChangeMessageVisibilityBatch` (struct)
+- `AmazonSQSContracts.API.Request.CreateQueue` (struct)
+- `AmazonSQSContracts.API.Request.DeleteMessage` (struct)
+- `AmazonSQSContracts.API.Request.DeleteMessageBatch` (struct)
+- `AmazonSQSContracts.API.Request.DeleteQueue` (struct)
+- `AmazonSQSContracts.API.Request.GetQueueAttributes` (struct)
+- `AmazonSQSContracts.API.Request.GetQueueAttributes.AttributeNames` (enum)
+- `AmazonSQSContracts.API.Request.GetQueueUrl` (struct)
+- `AmazonSQSContracts.API.Request.ListDeadLetterSourceQueues` (struct)
+- `AmazonSQSContracts.API.Request.ListMessageMoveTasks` (struct)
+- `AmazonSQSContracts.API.Request.ListQueueTags` (struct)
+- `AmazonSQSContracts.API.Request.ListQueues` (struct)
+- `AmazonSQSContracts.API.Request.PurgeQueue` (struct)
+- `AmazonSQSContracts.API.Request.ReceiveMessage` (struct)
+- `AmazonSQSContracts.API.Request.ReceiveMessage.AttributeNames` (enum)
+- `AmazonSQSContracts.API.Request.ReceiveMessage.MessageSystemAttributeNames` (enum)
+- `AmazonSQSContracts.API.Request.RemovePermission` (struct)
+- `AmazonSQSContracts.API.Request.SendMessage` (struct)
+- `AmazonSQSContracts.API.Request.SendMessageBatch` (struct)
+- `AmazonSQSContracts.API.Request.SetQueueAttributes` (struct)
+- `AmazonSQSContracts.API.Request.StartMessageMoveTask` (struct)
+- `AmazonSQSContracts.API.Request.TagQueue` (struct)
+- `AmazonSQSContracts.API.Request.UntagQueue` (struct)
+
+### Amazon_SQS_Test_Support
+
+- `AmazonSQSContracts.API.Laws` (enum)
+
+### Amazon_SQS_Types
+
+- `Amazon.SQS` (enum)
+- `Amazon.SQS.BatchResultErrorEntry` (struct)
+- `Amazon.SQS.CancelMessageMoveTaskResult` (struct)
+- `Amazon.SQS.ChangeMessageVisibilityBatchRequestEntry` (struct)
+- `Amazon.SQS.ChangeMessageVisibilityBatchResult` (struct)
+- `Amazon.SQS.ChangeMessageVisibilityBatchResultEntry` (struct)
+- `Amazon.SQS.CreateQueueResult` (struct)
+- `Amazon.SQS.DeleteMessageBatchRequestEntry` (struct)
+- `Amazon.SQS.DeleteMessageBatchResult` (struct)
+- `Amazon.SQS.DeleteMessageBatchResultEntry` (struct)
+- `Amazon.SQS.Failure` (enum)
+- `Amazon.SQS.Failure.Reason` (struct)
+- `Amazon.SQS.Failure.Refusal` (struct)
+- `Amazon.SQS.Failure.Refusal.Body` (typealias)
+- `Amazon.SQS.Failure.Refusal.Buffer` (typealias)
+- `Amazon.SQS.Failure.Refusal.Failure` (typealias)
+- `Amazon.SQS.Failure.Refusal.Input` (typealias)
+- `Amazon.SQS.Failure.Refusal.Output` (typealias)
+- `Amazon.SQS.GetQueueAttributesResult` (struct)
+- `Amazon.SQS.GetQueueUrlResult` (struct)
+- `Amazon.SQS.ListDeadLetterSourceQueuesResult` (struct)
+- `Amazon.SQS.ListMessageMoveTasksResult` (struct)
+- `Amazon.SQS.ListMessageMoveTasksResultEntry` (struct)
+- `Amazon.SQS.ListQueueTagsResult` (struct)
+- `Amazon.SQS.ListQueuesResult` (struct)
+- `Amazon.SQS.Message` (struct)
+- `Amazon.SQS.MessageAttributeValue` (struct)
+- `Amazon.SQS.MessageSystemAttributeValue` (struct)
+- `Amazon.SQS.ReceiveMessageResult` (struct)
+- `Amazon.SQS.SendMessageBatchRequestEntry` (struct)
+- `Amazon.SQS.SendMessageBatchResult` (struct)
+- `Amazon.SQS.SendMessageBatchResultEntry` (struct)
+- `Amazon.SQS.SendMessageResult` (struct)
+- `Amazon.SQS.StartMessageMoveTaskResult` (struct)
 
 ## Operations
 

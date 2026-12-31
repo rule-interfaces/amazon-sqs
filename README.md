@@ -178,7 +178,7 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Notice
 
-`Tests/Fixtures/smithy.json` is Amazon's own model of the service, 23 operations, copied unchanged from [aws/api-models-aws](https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/sqs/service/2012-11-05/sqs-2012-11-05.json). It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`, with Amazon's notice in `Tests/Fixtures/NOTICE`; so does `Tests/Fixtures/openapi.json`, which [amazon-smithy](https://github.com/rule-codes/amazon-smithy) makes from it. The licences of this package cover only what we add. This package is independent of Amazon, which neither makes nor endorses it.
+`Tests/Fixtures/smithy.json` is Amazon's own model of the service, copied unchanged each week from [aws/api-models-aws](https://github.com/aws/api-models-aws/blob/main/models/sqs/service/2012-11-05/sqs-2012-11-05.json). It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`, with Amazon's notice in `Tests/Fixtures/NOTICE`; so does `Tests/Fixtures/openapi.json`, which [amazon-smithy](https://github.com/rule-codes/amazon-smithy) makes from it. The licences of this package cover only what we add. This package is independent of Amazon, which neither makes nor endorses it.
 
 `swift run --traits Generator "Amazon SQS Generator" generate` writes the description and the code again, and `coverage` in the place of `generate` lists what is missing.
 

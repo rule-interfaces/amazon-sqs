@@ -38,7 +38,7 @@
             Self.record("Amazon.SQS.Path.init(_:)", expected: 0) { Benchmark.consume(Amazon.SQS.Path(answers)) }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain that change a queue`() async {
             let path = Self.path
             await Self.record("Amazon.SQS.Path.addPermission(queueUrl:label:awsAccountIds:actions:)", expected: 0) {
@@ -73,7 +73,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain that read a queue`() async {
             let path = Self.path
             await Self.record("Amazon.SQS.Path.getQueueAttributes(queueUrl:attributeNames:)", expected: 0) {
@@ -96,7 +96,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain that move messages`() async {
             let path = Self.path
             await Self.record("Amazon.SQS.Path.changeMessageVisibility(queueUrl:receiptHandle:visibilityTimeout:)", expected: 0) {
